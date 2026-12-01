@@ -213,6 +213,12 @@ h2 { font-size: 1.28rem; margin: 8px 0 10px; }
 .result.close h2, .result.try h2 { color: var(--accent-dark); }
 .yours { margin: 8px 0 12px; }
 .yours > span:first-child, .model-label { display: block; font-size: 0.92rem; font-weight: 800; color: var(--muted); }
+.heard, .player { margin: 12px 0; }
+.player audio { display: block; width: 100%; height: 48px; margin-top: 6px; }
+.fallback { margin-top: 18px; color: var(--muted); }
+.fallback summary { font-weight: 700; font-size: 1rem; }
+.result.audio-only { background: var(--near-bg); border-color: transparent; }
+.result.audio-only h2 { color: var(--accent-dark); }
 
 label { display: block; font-weight: 800; margin: 12px 0 6px; }
 input[type="text"] {
