@@ -1,5 +1,5 @@
 /* 日语新概念课 shell cache. Bump CACHE when lesson files change. */
-const CACHE = "jp-lessons-v1";
+const CACHE = "jp-lessons-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -53,7 +53,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       try {
-        const res = await fetch(req);
+        const res = await fetch(req, { cache: "no-cache" });
         if (res && res.status === 200 && res.type === "basic") {
           const copy = res.clone();
           const cache = await caches.open(CACHE);

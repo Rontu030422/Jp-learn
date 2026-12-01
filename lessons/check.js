@@ -84,6 +84,18 @@ function judgeOpen(input, kind) {
   return "try";
 }
 
+/**
+ * What to show after she speaks.
+ * A recording counts even when speech-to-text returned nothing.
+ * @returns {{kind:"text", text:string} | {kind:"audio-only"} | {kind:"empty"}}
+ */
+export function spokenOutcome({ transcript, hasRecording }) {
+  const text = String(transcript || "").trim();
+  if (text) return { kind: "text", text };
+  if (hasRecording) return { kind: "audio-only" };
+  return { kind: "empty" };
+}
+
 /** @returns {"empty"|"good"|"close"|"try"} */
 export function judge(input, question) {
   const text = normalize(input);
